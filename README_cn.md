@@ -6,7 +6,7 @@
 
 ## 已收录技能介绍
 
-目前本项目已收录以下 6 个核心技能：
+目前本项目已收录以下 8 个核心技能：
 
 ### 1. [国内营销文案合规指南 (Domestic Marketing Compliance)](domestic-marketing-compliance/SKILL.md)
 *   **定位**：国内营销场景下的“红线检测器”。
@@ -81,6 +81,36 @@
 *   **运行依赖**：Node.js >= 18；无需联网，也无需 Python 包。
 *   **推荐场景**：问「什么时候能脱单」、解「梦见棺材/蛇/大水/掉牙」、抽塔罗看「我们还有没有可能」——轻量、零成本的传统文化咨询入口。
 
+### 7. [仙踪简历岗位匹配免费版 (Xianzong Resume-JD Match Free)](xianzong-resume-jd-match-free/SKILL.md)
+*   **定位**：免费简历与目标岗位初筛，将大模型的结构化逐维度判断与本地确定性评分相结合。
+*   **核心内容**：
+    *   **六维度评估**：核心技能匹配、经验相关性、职级与业务范围、成果与职责匹配、软技能与文化证据、潜力与可迁移性。
+    *   **证据优先**：维度得分必须依照简历证据，缺少证据时不得虚构学历、项目所有权、数据指标或团队规模，并会受到上限约束。
+    *   **硬门槛筛查**：识别明确的一票否决规则、门槛扣分，以及可能影响资格判定的待确认事实。
+    *   **ATS 与简历优化**：检查格式风险，并最多给出三条具体简历修改建议，同时输出匹配分与匹配等级。
+*   **配套文件**：
+    *   [`references/method.md`](xianzong-resume-jd-match-free/references/method.md)：评分维度与固定权重合成规则。
+    *   [`references/evaluation-schema.md`](xianzong-resume-jd-match-free/references/evaluation-schema.md)：大模型必须返回的准确 JSON 格式。
+    *   [`scripts/score_match.mjs`](xianzong-resume-jd-match-free/scripts/score_match.mjs)：校验评估 JSON，并在本地计算最终结果。
+    *   [`tests/run_offline_tests.mjs`](xianzong-resume-jd-match-free/tests/run_offline_tests.mjs)：离线脚本测试。
+*   **运行依赖**：Node.js >= 18。简历和岗位描述可直接提供；PDF/DOCX 文本提取由脚本外部流程完成。
+*   **推荐场景**：判断简历是否匹配目标岗位、定位缺失技能、发现明确淘汰门槛、制定针对性简历修改方案。
+
+### 8. [仙踪简历质量体检免费版 (Xianzong Resume Quality Free)](xianzong-resume-quality-free/SKILL.md)
+*   **定位**：免费简历质量体检，用结构化大模型判断逐项核对简历证据，再由本地脚本确定性合成评分并生成 Markdown 报告。
+*   **核心内容**：
+    *   **七维度评估**：成果量化、内容完整度与结构、语言清晰度与专业度、真实性与可信度、技能呈现、职业发展连贯性、格式与 ATS 友好度。
+    *   **证据优先诊断**：每项结论引用简历原文或明确标注证据不足，不杜撰学历、年限、晋升、数据、项目或职责。
+    *   **优先优化动作**：识别 ATS 与版式风险，并最多给出三条优先修改建议。
+    *   **确定性输出**：固定权重合成综合分数与等级，并生成 Markdown 体检报告。
+*   **配套文件**：
+    *   [`references/method.md`](xianzong-resume-quality-free/references/method.md)：七维评分方法与固定权重规则。
+    *   [`references/evaluation-schema.md`](xianzong-resume-quality-free/references/evaluation-schema.md)：质量判断的准确 JSON 格式。
+    *   [`scripts/score_quality.mjs`](xianzong-resume-quality-free/scripts/score_quality.mjs)：校验评估 JSON，并生成分数与 Markdown 报告。
+    *   [`tests/run_offline_tests.mjs`](xianzong-resume-quality-free/tests/run_offline_tests.mjs)：离线脚本测试。
+*   **运行依赖**：Node.js >= 18。PDF、DOCX 或图片文本可由宿主应用提取后传入。
+*   **推荐场景**：简历质量体检、成果量化诊断、完整度与专业度审查、职业发展连贯性分析及 ATS 版式筛查。
+
 ---
 
 ## 下载与安装方法
@@ -102,6 +132,20 @@ git clone https://github.com/[your-username]/agent_skills.git
 2. 在对话时使用指令（如 `@agent load domestic-marketing-compliance`）来激活对应技能。
 
 > **注意**：VS Code 默认不扫描 `skills/` 之外的任意目录，需要在 `.vscode/settings.json` 中通过 `chat.agentSkillsLocations` 声明技能目录；此外 Skill 的 `name` 必须与所在目录名一致（全小写、仅含字母数字与连字符），例如 `xianzong-travel-aipay`。
+
+简历岗位匹配技能的脚本无第三方依赖，可直接离线验证：
+
+```bash
+cd xianzong-resume-jd-match-free
+node tests/run_offline_tests.mjs
+```
+
+简历质量体检技能也可直接离线验证：
+
+```bash
+cd xianzong-resume-quality-free
+node tests/run_offline_tests.mjs
+```
 
 ## 如何贡献
 欢迎提交新的领域 Skill！请确保您的 Skill：

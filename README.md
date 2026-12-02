@@ -6,7 +6,7 @@ A collection of domain-specific skills designed for AI agents. Each skill distil
 
 ## Included Skills
 
-This repository currently ships **6** core skills.
+This repository currently ships **8** core skills.
 
 ### 1. [Domestic Marketing Compliance](domestic-marketing-compliance/SKILL.md)
 
@@ -87,6 +87,38 @@ This repository currently ships **6** core skills.
 *   **Runtime requirements**: Node.js >= 18; no network access and no Python packages needed.
 *   **Good for**: "when will I meet the right person", "what does it mean to dream of a coffin / snake / water / losing teeth", "draw three cards on where this is going" — light, low-commitment traditional-culture readings.
 
+### 7. [Xianzong Resume-JD Match Free](xianzong-resume-jd-match-free/SKILL.md)
+
+*   **What it is**: a free resume-to-job-description pre-screen that combines structured LLM judgments with a deterministic local score calculation.
+*   **Core contents**:
+    *   **Six-dimension evaluation**: core skill match, experience relevance, level and scope fit, achievements and responsibilities, soft skills and culture evidence, and potential or transferability.
+    *   **Evidence-first judgment**: dimension scores must use resume evidence and are capped where evidence is missing, without inventing education, ownership, metrics or team size.
+    *   **Hard-gate screening**: identifies explicit knockout rules, gate penalties, and unresolved facts that may affect eligibility.
+    *   **ATS and tailoring guidance**: checks format risks and returns no more than three concrete resume edits, plus a match score and level.
+*   **Bundled files**:
+    *   [`references/method.md`](xianzong-resume-jd-match-free/references/method.md): scoring dimensions and fixed-weight synthesis rules.
+    *   [`references/evaluation-schema.md`](xianzong-resume-jd-match-free/references/evaluation-schema.md): the exact JSON contract returned by the LLM.
+    *   [`scripts/score_match.mjs`](xianzong-resume-jd-match-free/scripts/score_match.mjs): validates evaluation JSON and calculates the final result locally.
+    *   [`tests/run_offline_tests.mjs`](xianzong-resume-jd-match-free/tests/run_offline_tests.mjs): offline script validation.
+*   **Runtime requirements**: Node.js >= 18. Resume and JD text can be supplied directly; PDF/DOCX extraction happens outside the script.
+*   **Good for**: checking whether a resume fits a target role, locating missing skills, finding explicit rejection gates and planning targeted resume edits.
+
+### 8. [Xianzong Resume Quality Free](xianzong-resume-quality-free/SKILL.md)
+
+*   **What it is**: a free resume-quality check that uses structured LLM judgments for evidence and a local script for deterministic scoring and Markdown report generation.
+*   **Core contents**:
+    *   **Seven-dimension evaluation**: impact and quantification, completeness and structure, clarity and professionalism, authenticity and credibility, skill presentation, career progression, and format/ATS friendliness.
+    *   **Evidence-first diagnosis**: every finding cites resume text or explicitly states that evidence is insufficient; unsupported credentials, tenure, metrics or responsibilities are never invented.
+    *   **Prioritized improvements**: identifies format and ATS risks, then returns no more than three priority resume actions.
+    *   **Determinable output**: fixed weights produce a final score and level, supported by a downloadable or generated Markdown report.
+*   **Bundled files**:
+    *   [`references/method.md`](xianzong-resume-quality-free/references/method.md): scoring dimensions and fixed-weight rules.
+    *   [`references/evaluation-schema.md`](xianzong-resume-quality-free/references/evaluation-schema.md): the exact JSON contract for quality judgments.
+    *   [`scripts/score_quality.mjs`](xianzong-resume-quality-free/scripts/score_quality.mjs): validates evaluation JSON and generates the score and Markdown report.
+    *   [`tests/run_offline_tests.mjs`](xianzong-resume-quality-free/tests/run_offline_tests.mjs): offline script validation.
+*   **Runtime requirements**: Node.js >= 18. PDF, DOCX or image text extraction can be handled by the host application.
+*   **Good for**: resume quality checks, quantification review, completeness and professionalism audits, career-progress diagnosis and ATS-format screening.
+
 ---
 
 ## Installation
@@ -127,6 +159,20 @@ The free Linglingji skill needs no payment at all, and its script layer can like
 
 ```bash
 cd xianzong-linglingji-free
+node tests/run_offline_tests.mjs
+```
+
+The resume-JD matching skill has a zero-dependency offline test suite:
+
+```bash
+cd xianzong-resume-jd-match-free
+node tests/run_offline_tests.mjs
+```
+
+The resume-quality skill also includes an offline test suite:
+
+```bash
+cd xianzong-resume-quality-free
 node tests/run_offline_tests.mjs
 ```
 
